@@ -31,8 +31,16 @@ let totalExpense = () => {
 let loadHeader = () => {
     let budget = totalIncome() - totalExpense();
     let percentageOfExpense = totalExpense()/totalIncome();
-    document.getElementById('budget').innerHTML = budget;
-    document.getElementById('percentage').innerHTML = percentageOfExpense;
-    document.getElementById('income').innerHTML = totalIncome();
-    document.getElementById('expense').innerHTML = totalExpense();
+    document.getElementById('budget').innerHTML = currencyFormat(budget);
+    document.getElementById('percentage').innerHTML = percentageFormat(percentageOfExpense);
+    document.getElementById('income').innerHTML = currencyFormat(totalIncome());
+    document.getElementById('expense').innerHTML = currencyFormat(totalExpense());
+}
+
+const currencyFormat = (value) => {
+    return value.toLocaleString('en-US', {style: 'currency', currency: 'USD', minimumFractionDigits: 2});
+}
+
+const percentageFormat = (value) => {
+    return value.toLocaleString('en-US', {style: 'percent', minimumFractionDigits: 2});
 }
