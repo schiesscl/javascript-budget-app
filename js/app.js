@@ -10,6 +10,7 @@ const expenses = [
 
 let loadApp = () => {
     loadHeader();
+    loadIncome();
 }
 
 let totalIncome = () => {
@@ -43,4 +44,29 @@ const currencyFormat = (value) => {
 
 const percentageFormat = (value) => {
     return value.toLocaleString('en-US', {style: 'percent', minimumFractionDigits: 2});
+}
+
+const loadIncome = () => {
+    let incomeHTML  = '';
+    for(let income of incomes){
+        incomeHTML += createIncomeHTML(income);
+    }
+    document.getElementById('income-list').innerHTML = incomeHTML;
+}
+
+const createIncomeHTML = (income) => {
+    let incomeHTML = `
+    <div class="element cleanStyles">
+        <div class="element_description">${income.description}</div>
+        <div class="right cleanStyles">
+            <div class="element_value">+ ${currencyFormat(income.value)}</div>
+            <div class="element_delete">
+                <button class="element_delete--btn" aria-label="Delete" title="Delete">
+                    <ion-icon name="close-circle-outline"></ion-icon>
+                </button>
+            </div>
+        </div>
+    </div>
+    `;
+    return incomeHTML;
 }
