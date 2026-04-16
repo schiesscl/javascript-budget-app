@@ -11,6 +11,7 @@ const expenses = [
 let loadApp = () => {
     loadHeader();
     loadIncome();
+    loadExpense();
 }
 
 let totalIncome = () => {
@@ -69,4 +70,30 @@ const createIncomeHTML = (income) => {
     </div>
     `;
     return incomeHTML;
+}
+
+const loadExpense = () => {
+    let expenseHTML  = '';
+    for(let expense of expenses){
+        expenseHTML += createExpenseHTML(expense);
+    }
+    document.getElementById('expense-list').innerHTML = expenseHTML;
+}
+
+const createExpenseHTML = (expense) => {
+    let expenseHTML = `
+    <div class="element cleanStyles">
+        <div class="element_description">${expense.description}</div>
+        <div class="right cleanStyles">
+            <div class="element_value">- ${currencyFormat(expense.value)}</div>
+            <div class="element_percentage">${percentageFormat(expense.value/totalIncome())}</div>
+            <div class="element_delete">
+                <button class="element_delete--btn" aria-label="Delete" title="Delete">
+                    <ion-icon name="close-circle-outline"></ion-icon>
+                </button>
+            </div>
+        </div>
+    </div>
+    `;
+    return expenseHTML;
 }
