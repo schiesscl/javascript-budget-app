@@ -113,3 +113,21 @@ const deleteExpense = (id) => {
     loadHeader();
     loadExpense();
 }
+
+let addData = () => {
+    let form = document.forms['form'];
+    let type = form['type'];
+    let description = form['description'];
+    let value = form['value'];
+    if(description.value !== '' && value.value !== ''){
+        if(type.value === 'income'){
+            incomes.push(new Income(description.value, +value.value));
+            loadHeader();
+            loadIncome();
+        }else if(type.value === 'expense'){
+            expenses.push(new Expense(description.value, +value.value));
+            loadHeader();
+            loadExpense();
+        }
+    }
+}
