@@ -12,6 +12,8 @@ let loadApp = () => {
     loadHeader();
     loadIncome();
     loadExpense();
+    let form = document.getElementById('form');
+    if(form) form.reset();
 }
 
 let totalIncome = () => {
@@ -57,11 +59,11 @@ const loadIncome = () => {
 
 const createIncomeHTML = (income) => {
     let incomeHTML = `
-    <div class="element cleanStyles">
-        <div class="element_description">${income.description}</div>
-        <div class="right cleanStyles">
-            <div class="element_value">+ ${currencyFormat(income.value)}</div>
-            <div class="element_delete">
+    <div class="element border-bottom clearfix">
+        <div class="element_description float-start">${income.description}</div>
+        <div class="float-end clearfix">
+            <div class="element_value float-start">+ ${currencyFormat(income.value)}</div>
+            <div class="element_delete float-start">
                 <button class="element_delete--btn" aria-label="Delete" title="Delete">
                     <ion-icon name="close-circle-outline"
                     onclick="deleteIncome(${income.id})"></ion-icon>
@@ -90,12 +92,12 @@ const loadExpense = () => {
 
 const createExpenseHTML = (expense) => {
     let expenseHTML = `
-    <div class="element cleanStyles">
-        <div class="element_description">${expense.description}</div>
-        <div class="right cleanStyles">
-            <div class="element_value">- ${currencyFormat(expense.value)}</div>
-            <div class="element_percentage">${percentageFormat(expense.value/totalIncome())}</div>
-            <div class="element_delete">
+    <div class="element border-bottom clearfix">
+        <div class="element_description float-start">${expense.description}</div>
+        <div class="float-end clearfix">
+            <div class="element_value float-start">- ${currencyFormat(expense.value)}</div>
+            <div class="element_percentage float-start ms-3 text-center rounded-1">${percentageFormat(expense.value/totalIncome())}</div>
+            <div class="element_delete float-start">
                 <button class="element_delete--btn" aria-label="Delete" title="Delete">
                     <ion-icon name="close-circle-outline"
                     onclick="deleteExpense(${expense.id})"></ion-icon>
@@ -129,5 +131,7 @@ let addData = () => {
             loadHeader();
             loadExpense();
         }
+        description.value = '';
+        value.value = '';
     }
 }

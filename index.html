@@ -10,52 +10,73 @@
     </head>
     <body onload="loadApp()">
         <div class="header">
-            <div class="budget">
-                <div class="budget_title">
+            <!-- position-absolute top-50 start-50 translate-middle text-white → Bootstrap -->
+            <div class="budget position-absolute top-50 start-50 translate-middle text-white">
+                <!-- text-center fw-light mb-2 → Bootstrap -->
+                <div class="budget_title text-center fw-light mb-2">
                     Available Budget
                 </div>
-                <div class="budget_value" id="budget">+ 2.000,00</div>
-                <div class="budget_income cleanStyles">
-                    <div class="budget_income--text">Income</div>
-                    <div class="right">
-                        <div class="budget_income--value" id="income"></div>
-                        <div class="budget_income--percentage">&nbsp;</div>
+                <!-- text-center fw-light mb-4 → Bootstrap -->
+                <div class="budget_value text-center fw-light mb-4" id="budget">+ 2.000,00</div>
+                <!-- text-uppercase mb-2 clearfix → Bootstrap -->
+                <div class="budget_income text-uppercase mb-2 clearfix">
+                    <!-- float-start text-white → Bootstrap -->
+                    <div class="budget_income--text float-start text-white">Income</div>
+                    <!-- float-end clearfix → Bootstrap (replaces .right) -->
+                    <div class="float-end clearfix">
+                        <!-- float-start → Bootstrap -->
+                        <div class="budget_income--value float-start" id="income"></div>
+                        <!-- float-start ms-2 → Bootstrap -->
+                        <div class="budget_income--percentage float-start ms-2">&nbsp;</div>
                     </div>
                 </div>
-                <div class="budget_expense cleanStyles">
-                    <div class="budget_expense--text">Expense</div>
-                    <div class="right cleanStyles">
-                        <div class="budget_expense--value" id="expense">-1.900,00</div>
-                        <div class="budget_expense--percentage" id="percentage">25%</div>
+                <!-- text-uppercase clearfix → Bootstrap -->
+                <div class="budget_expense text-uppercase clearfix">
+                    <!-- float-start text-white → Bootstrap -->
+                    <div class="budget_expense--text float-start text-white">Expense</div>
+                    <!-- float-end clearfix → Bootstrap (replaces .right) -->
+                    <div class="float-end clearfix">
+                        <!-- float-start → Bootstrap -->
+                        <div class="budget_expense--value float-start" id="expense">-1.900,00</div>
+                        <!-- float-start ms-2 text-center rounded-1 → Bootstrap -->
+                        <div class="budget_expense--percentage float-start ms-2 text-center rounded-1" id="percentage">25%</div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <form action="#" class="add cleanStyles" id="form" onsubmit="return false">
-            <div class="add">
-                <div class="add_container">
-                    <select name="" id="type" class="add_type" required aria-label="Operation Type">
-                        <option value="income" selected>+</option>
-                        <option value="expense">-</option>
-                    </select>
-                    <input type="text" class="add_description" id="description" placeholder="Add description" required>
-                    <input type="number" class="add_value" id="value" placeholder="Value" required step="any">
-                    <button class="add_btn" type="submit" aria-label="Add Item" title="Add" onclick="addData();">
-                        <ion-icon name="checkmark-circle-outline"></ion-icon>
-                    </button>
-                </div>
+        <!-- border-bottom → Bootstrap -->
+        <form action="#" class="add border-bottom" id="form" onsubmit="return false">
+            <!-- mx-auto text-center → Bootstrap -->
+            <div class="add_container mx-auto text-center">
+                <!-- me-2 fw-light → Bootstrap -->
+                <select name="" id="type" class="add_type me-2 fw-light" required aria-label="Operation Type">
+                    <option value="income" selected>+</option>
+                    <option value="expense">-</option>
+                </select>
+                <!-- me-2 → Bootstrap -->
+                <input type="text" class="add_description me-2" id="description" placeholder="Add description" required>
+                <!-- me-2 → Bootstrap -->
+                <input type="number" class="add_value me-2" id="value" placeholder="Value" required step="any">
+                <button class="add_btn" type="submit" aria-label="Add Item" title="Add" onclick="addData();">
+                    <ion-icon name="checkmark-circle-outline"></ion-icon>
+                </button>
             </div>
         </form>
 
-        <div class="container cleanStyles">
-            <div class="income">
-                <h2 class="income_title">Income</h2>
+        <!-- clearfix → Bootstrap -->
+        <div class="container clearfix">
+            <!-- float-start → Bootstrap -->
+            <div class="income float-start">
+                <!-- text-uppercase fw-normal mb-3 → Bootstrap -->
+                <h2 class="income_title text-uppercase fw-normal mb-3">Income</h2>
                 <div id="income-list">
                 </div>
             </div>
-            <div class="expense">
-                <h2 class="expense_title">Expense</h2>
+            <!-- float-start → Bootstrap -->
+            <div class="expense float-start">
+                <!-- text-uppercase fw-normal mb-3 → Bootstrap -->
+                <h2 class="expense_title text-uppercase fw-normal mb-3">Expense</h2>
                 <div id="expense-list">
                 </div>
             </div>
