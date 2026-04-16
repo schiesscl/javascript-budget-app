@@ -63,13 +63,21 @@ const createIncomeHTML = (income) => {
             <div class="element_value">+ ${currencyFormat(income.value)}</div>
             <div class="element_delete">
                 <button class="element_delete--btn" aria-label="Delete" title="Delete">
-                    <ion-icon name="close-circle-outline"></ion-icon>
+                    <ion-icon name="close-circle-outline"
+                    onclick="deleteIncome(${income.id})"></ion-icon>
                 </button>
             </div>
         </div>
     </div>
     `;
     return incomeHTML;
+}
+
+const deleteIncome = (id) => {
+    let incomeIndex = incomes.findIndex(income => income.id === id);
+    incomes.splice(incomeIndex, 1);
+    loadHeader();
+    loadIncome();
 }
 
 const loadExpense = () => {
@@ -89,11 +97,19 @@ const createExpenseHTML = (expense) => {
             <div class="element_percentage">${percentageFormat(expense.value/totalIncome())}</div>
             <div class="element_delete">
                 <button class="element_delete--btn" aria-label="Delete" title="Delete">
-                    <ion-icon name="close-circle-outline"></ion-icon>
+                    <ion-icon name="close-circle-outline"
+                    onclick="deleteExpense(${expense.id})"></ion-icon>
                 </button>
             </div>
         </div>
     </div>
     `;
     return expenseHTML;
+}
+
+const deleteExpense = (id) => {
+    let expenseIndex = expenses.findIndex(expense => expense.id === id);
+    expenses.splice(expenseIndex, 1);
+    loadHeader();
+    loadExpense();
 }
