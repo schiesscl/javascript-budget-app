@@ -32,6 +32,22 @@
             </div>
         </div>
 
+        <form action="#" class="add cleanStyles" id="form" onsubmit="return false">
+            <div class="add">
+                <div class="add_container">
+                    <select name="" id="type" class="add_type" required aria-label="Operation Type">
+                        <option value="income" selected>+</option>
+                        <option value="expense">-</option>
+                    </select>
+                    <input type="text" class="add_description" id="description" placeholder="Add description" required>
+                    <input type="number" class="add_value" id="value" placeholder="Value" required step="any">
+                    <button class="add_btn" type="submit" aria-label="Add Item" title="Add" onclick="addData();">
+                        <ion-icon name="checkmark-circle-outline"></ion-icon>
+                    </button>
+                </div>
+            </div>
+        </form>
+
         <div class="container cleanStyles">
             <div class="income">
                 <h2 class="income_title">Income</h2>
