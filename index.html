@@ -8,7 +8,7 @@
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
         <link rel="stylesheet" href="css/styles.css">
     </head>
-    <body onload="loadApp()">
+    <body>
         <div class="header">
             <!-- position-absolute top-50 start-50 translate-middle text-white → Bootstrap -->
             <div class="budget position-absolute top-50 start-50 translate-middle text-white">
@@ -46,7 +46,7 @@
         </div>
 
         <!-- border-bottom → Bootstrap -->
-        <form action="#" class="add border-bottom" id="form" onsubmit="return false">
+        <form action="#" class="add border-bottom" id="form">
             <!-- mx-auto text-center → Bootstrap -->
             <div class="add_container mx-auto text-center">
                 <!-- me-2 fw-light → Bootstrap -->
@@ -58,7 +58,7 @@
                 <input type="text" class="add_description me-2" id="description" placeholder="Add description" required>
                 <!-- me-2 → Bootstrap -->
                 <input type="number" class="add_value me-2" id="value" placeholder="Value" required step="any">
-                <button class="add_btn" type="submit" aria-label="Add Item" title="Add" onclick="addData();">
+                <button class="add_btn" type="submit" aria-label="Add Item" title="Add">
                     <ion-icon name="checkmark-circle-outline"></ion-icon>
                 </button>
             </div>
@@ -82,7 +82,7 @@
             </div>
         </div>
         
-        
+        <script src="https://code.jquery.com/jquery-4.0.0.js" integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
         <script src="js/Data.js"></script>
         <script src="js/Income.js"></script>
         <script src="js/Expense.js"></script>

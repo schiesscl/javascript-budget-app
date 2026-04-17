@@ -8,11 +8,22 @@ const expenses = [
     new Expense('Clothing', 400)
 ];
 
+// Initialize app when DOM is fully loaded via jQuery
+$(() => {
+    loadApp();
+    
+    // Bind form submit event
+    $('#form').on('submit', (e) => {
+        e.preventDefault(); // replace HTML onsubmit="return false"
+        addData();
+    });
+});
+
 let loadApp = () => {
     loadHeader();
     loadIncome();
     loadExpense();
-    let form = document.getElementById('form');
+    let form = $('#form')[0];
     if(form) form.reset();
 }
 
@@ -34,11 +45,11 @@ let totalExpense = () => {
 
 let loadHeader = () => {
     let budget = totalIncome() - totalExpense();
-    let percentageOfExpense = totalExpense()/totalIncome();
-    document.getElementById('budget').innerHTML = currencyFormat(budget);
-    document.getElementById('percentage').innerHTML = percentageFormat(percentageOfExpense);
-    document.getElementById('income').innerHTML = currencyFormat(totalIncome());
-    document.getElementById('expense').innerHTML = currencyFormat(totalExpense());
+    let percentageOfExpense = totalExpense() / totalIncome();
+    $('#budget').html(currencyFormat(budget));
+    $('#percentage').html(percentageFormat(percentageOfExpense));
+    $('#income').html(currencyFormat(totalIncome()));
+    $('#expense').html(currencyFormat(totalExpense()));
 }
 
 const currencyFormat = (value) => {
@@ -54,11 +65,11 @@ const loadIncome = () => {
     for(let income of incomes){
         incomeHTML += createIncomeHTML(income);
     }
-    document.getElementById('income-list').innerHTML = incomeHTML;
+    $('#income-list').html(incomeHTML);
 }
 
 const createIncomeHTML = (income) => {
-    let incomeHTML = `
+    return `
     <div class="element border-bottom clearfix">
         <div class="element_description float-start">${income.description}</div>
         <div class="float-end clearfix">
@@ -72,7 +83,6 @@ const createIncomeHTML = (income) => {
         </div>
     </div>
     `;
-    return incomeHTML;
 }
 
 const deleteIncome = (id) => {
@@ -87,11 +97,11 @@ const loadExpense = () => {
     for(let expense of expenses){
         expenseHTML += createExpenseHTML(expense);
     }
-    document.getElementById('expense-list').innerHTML = expenseHTML;
+    $('#expense-list').html(expenseHTML);
 }
 
 const createExpenseHTML = (expense) => {
-    let expenseHTML = `
+    return `
     <div class="element border-bottom clearfix">
         <div class="element_description float-start">${expense.description}</div>
         <div class="float-end clearfix">
@@ -106,7 +116,6 @@ const createExpenseHTML = (expense) => {
         </div>
     </div>
     `;
-    return expenseHTML;
 }
 
 const deleteExpense = (id) => {
@@ -117,21 +126,21 @@ const deleteExpense = (id) => {
 }
 
 let addData = () => {
-    let form = document.forms['form'];
-    let type = form['type'];
-    let description = form['description'];
-    let value = form['value'];
-    if(description.value !== '' && value.value !== ''){
-        if(type.value === 'income'){
-            incomes.push(new Income(description.value, +value.value));
+    let type = $('#type').val();
+    let description = $('#description').val();
+    let value = $('#value').val();
+    
+    if(description !== '' && value !== ''){
+        if(type === 'income'){
+            incomes.push(new Income(description, +value));
             loadHeader();
             loadIncome();
-        }else if(type.value === 'expense'){
-            expenses.push(new Expense(description.value, +value.value));
+        }else if(type === 'expense'){
+            expenses.push(new Expense(description, +value));
             loadHeader();
             loadExpense();
         }
-        description.value = '';
-        value.value = '';
+        $('#description').val('');
+        $('#value').val('');
     }
 }
