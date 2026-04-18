@@ -1,273 +1,421 @@
+/* Global Reset */
 * {
+    /* Set margin to 0 for all elements */
     margin: 0;
+    /* Set padding to 0 for all elements */
     padding: 0;
+    /* Ensure padding/border don't increase element width */
     box-sizing: border-box;
 }
 
+/* Page body styling */
 body {
+    /* Default text color (dark gray) */
     color: #555;
+    /* Primary font family */
     font-family: Open Sans;
+    /* Base font size */
     font-size: 16px;
+    /* Allow absolute positioning of children relative to body */
     position: relative;
+    /* Set height to 100% of the viewport */
     height: 100vh;
+    /* Normal font weight */
     font-weight: 400;
 }
 
+/* Animation for sliding up and fading in */
 @keyframes fadeInUp {
+    /* Initial state */
     from {
+        /* Fully transparent */
         opacity: 0;
+        /* Positioned 40px lower */
         transform: translateY(40px);
     }
+    /* Final state */
     to {
+        /* Fully visible */
         opacity: 1;
+        /* Original position */
         transform: translateY(0);
     }
 }
 
+/* Special animation for centered elements (budget info) */
 @keyframes fadeInUpCentered {
+    /* Initial state */
     from {
+        /* Fully transparent */
         opacity: 0;
+        /* Centered horizontally and 40px lower from vertical center */
         transform: translate(-50%, calc(-50% + 40px));
     }
+    /* Final state */
     to {
+        /* Fully visible */
         opacity: 1;
+        /* Centered perfectly both ways */
         transform: translate(-50%, -50%);
     }
 }
 
+/* Bootstrap helper override for specific red color */
 .red { color: #FF5049 !important; }
+/* Applied border style for focused red inputs */
 .redFocus:focus { border: 1px solid #FF5049 !important; }
 
 /* ---- HEADER ---- */
 .header {
+    /* Header takes 40% of screen height */
     height: 40vh;
+    /* Relative positioning for its absolute children */
     position: relative;
+    /* Full width container */
     width: 100%;
+    /* Top padding for vertical spacing */
     padding-top: 150px;
+    /* Bottom padding for vertical spacing */
     padding-bottom: 100px;
+    /* Stacked background: texture png over a 紫/红 gradient loop */
     background: url(background.png), linear-gradient(to left, #7b4397, #dc2430, #7b4397);
+    /* Image size is automatic, gradient size is 2x for flow */
     background-size: auto, 200% 200%;
+    /* 15s smooth repeating gradient slide animation */
     animation: gradientMove 15s ease infinite;
 }
 
+/* Logic for moving the background gradient */
 @keyframes gradientMove {
+    /* Start position */
     0% { background-position: left top, 0% 50%; }
+    /* Middle position (slide all the way) */
     50% { background-position: left top, 100% 50%; }
+    /* Return to start */
     100% { background-position: left top, 0% 50%; }
 }
 
-/* text-white, position-absolute, top-50, start-50, translate-middle → Bootstrap */
+/* Container for main budget data */
 .budget {
+    /* Standardized width */
     width: 350px;
+    /* Entrance animation for header text */
     animation: fadeInUpCentered 0.6s ease-out both;
 }
 
-/* text-center, fw-light, mb-2 → Bootstrap */
+/* Formatting for budget title text */
 .budget_title { font-size: 20px; }
 
-/* text-center, fw-light, mb-4 → Bootstrap */
+/* Formatting for the main budget number */
 .budget_value {
+    /* Large font size for visibility */
     font-size: 46px;
+    /* Subtle space between numbers */
     letter-spacing: 2px;
 }
 
-/* text-uppercase → Bootstrap */
+/* Shared padding for income and expense summary rows */
 .budget_income,
 .budget_expense {
+    /* Inner spacing */
     padding: 12px;
 }
 
-/* mb-2 → Bootstrap */
+/* Background color for income box */
 .budget_income { background-color: #28B9B5; }
+/* Background color for expense box */
 .budget_expense { background-color: #FF5049; }
 
-/* float-start, text-white → Bootstrap */
+/* Shared text size for summary labels */
 .budget_income--text,
 .budget_expense--text {
+    /* Small label size */
     font-size: 13px;
+    /* Top offset for alignment */
     margin-top: 2px;
 }
 
-/* float-start → Bootstrap */
+/* Shared styling for summary numeric values */
 .budget_income--value,
 .budget_expense--value {
+    /* Slight spacing for digits */
     letter-spacing: 1px;
 }
 
-/* float-start, ms-2 → Bootstrap */
+/* Shared sizing for percentages in summary */
 .budget_income--percentage,
 .budget_expense--percentage {
+    /* Fixed width for alignment */
     width: 34px;
+    /* Smaller font for data density */
     font-size: 11px;
+    /* Vertical padding */
     padding: 3px 0;
 }
 
-/* text-center, rounded-1 → Bootstrap */
+/* Translucent background for expense percentage indicators */
 .budget_expense--percentage {
+    /* Faded white color */
     background-color: rgba(255, 255, 255, 0.2);
 }
 
 
 /* ---- ADD FORM ---- */
-/* border-bottom → Bootstrap */
 .add {
+    /* Inner vertical padding for the form */
     padding: 14px;
+    /* Light gray background color */
     background-color: #f7f7f7;
+    /* Entrance animation with 0.2s delay for stagger effect */
     animation: fadeInUp 0.6s ease-out 0.2s both;
 }
 
-/* mx-auto, text-center → Bootstrap */
+/* Container limits width and centers the form content */
 .add_container { max-width: 700px; }
 
-/* me-2, fw-light → Bootstrap */
+/* Styling for the record type (+/-) dropdown */
 .add_type {
+    /* Fixed width */
     width: 55px;
+    /* Light border color */
     border: 1px solid #e7e7e7;
+    /* Matches input height */
     height: 44px;
+    /* Larger character size */
     font-size: 18px;
+    /* Uses inherited text color */
     color: inherit;
+    /* Solid white background */
     background-color: #fff;
+    /* Smooth color transition on focus */
     transition: border 0.3s;
+    /* Centers text horizontally */
     text-align: center;
+    /* Centers the dropdown arrow or select state */
     text-align-last: center;
 }
 
-/* me-2 → Bootstrap */
+/* Shared styling for inputs */
 .add_description,
 .add_value {
+    /* Shared border color */
     border: 1px solid #e7e7e7;
+    /* Matches white theme */
     background-color: #fff;
+    /* Uses theme text color */
     color: inherit;
+    /* Uses theme font */
     font-family: inherit;
+    /* Readable standard size */
     font-size: 14px;
+    /* Inner spacing */
     padding: 12px 15px;
+    /* Soft rounded corners */
     border-radius: 5px;
+    /* Smooth focus effect */
     transition: border 0.3s;
 }
 
+/* Specific widths for balanced form layout */
 .add_description { width: 400px; }
 .add_value { width: 100px; }
 
+/* Main circular add button styling */
 .add_btn {
+    /* Large icon size */
     font-size: 35px;
+    /* No native button background */
     background: none;
+    /* No native button border */
     border: none;
+    /* Primary brand color (teal) */
     color: #28B9B5;
+    /* Show hand icon on hover */
     cursor: pointer;
+    /* Flex box to center content exactly */
     display: inline-flex;
+    /* Horizontal flex centering */
     justify-content: center;
+    /* Vertical flex centering */
     align-items: center;
+    /* Vertically aligns button with texts and selects */
     vertical-align: middle;
+    /* Fixed square size for perfect circle */
     width: 40px;
+    /* Fixed square size for perfect circle */
     height: 40px;
+    /* Reset extra browser padding */
     padding: 0;
+    /* Tight line spacing */
     line-height: 1.1;
+    /* Perfect circular shape */
     border-radius: 50%;
+    /* Animation for hover transition */
     transition: color 0.3s, background-color 0.3s;
 }
 
+/* Hover state for the add button */
 .add_btn:hover {
+    /* Background becomes brand teal */
     background-color: #28B9B5;
+    /* Icon becomes white */
     color: #fff;
 }
 
+/* Visual feedback when button is clicked */
 .add_btn:active { transform: translateY(2px); }
 
+/* Focus indicator color for all form controls */
 .add_type:focus,
 .add_description:focus,
 .add_value:focus {
+    /* Remove default browser glow */
     outline: none;
+    /* Match focus border with theme */
     border: 1px solid #28B9B5;
 }
 
+/* Remove default focus outline from the add button */
 .add_btn:focus { outline: none; }
 
+/* Hidden by default, handles validation warnings */
+#error-msg {
+    /* Starts hidden, jquery handles visibility */
+    display: none;
+    /* Small warning text size */
+    font-size: 14px;
+}
 
 /* ---- LISTS CONTAINER ---- */
-/* Bootstrap .container handles margin: auto; custom top/bottom margin kept */
 .container {
+    /* Centered content width */
     width: 860px;
+    /* Vertical spacing from form */
     margin-top: 60px;
+    /* Vertical spacing from bottom */
     margin-bottom: 60px;
+    /* Final staggered entrance animation (0.4s delay) */
     animation: fadeInUp 0.6s ease-out 0.4s both;
 }
 
-/* float-start → Bootstrap */
+/* Individual list column sizing */
 .income {
+    /* Left column width */
     width: 370px;
+    /* Space between columns */
     margin-right: 70px;
 }
 
-/* float-start → Bootstrap */
+/* Individual list column sizing */
 .expense { width: 370px; }
 
-/* text-uppercase, fw-normal, mb-3 → Bootstrap */
+/* Heading sizes for column titles */
 h2 { font-size: 18px; }
 
+/* Branded heading colors */
 .income_title { color: #28B9B5; }
 .expense_title { color: #FF5049; }
 
 
 /* ---- LIST ELEMENTS ---- */
-/* border-bottom → Bootstrap */
-.element { padding: 13px; }
+.element {
+    /* Vertical spacing for rows */
+    padding: 13px;
+}
 
+/* Decorative top border for the first item in lists */
 .element:first-child { border-top: 1px solid #e7e7e7; }
+/* Zebra striping for even-numbered records */
 .element:nth-child(even) { background-color: #f7f7f7; }
 
-/* float-start → Bootstrap */
+/* Transition for the slide-out effect on hover */
 .element_value { transition: transform 0.3s; }
 
-/* float-start, ms-3, text-center, rounded-1 → Bootstrap */
+/* Percentage box inside expense rows */
 .element_percentage {
+    /* Smooth movement transition */
     transition: transform 0.3s;
+    /* Smaller font for data label */
     font-size: 11px;
+    /* Pinkish background for contrast */
     background-color: #FFDAD9;
+    /* Inner padding */
     padding: 3px;
+    /* Standardized width */
     width: 45px;
 }
 
+/* Text coloring for income data rows */
 .income .element_value,
 .income .element_delete--btn {
+    /* Income brand teal */
     color: #28B9B5;
 }
 
+/* Text coloring for expense data rows */
 .expense .element_value,
 .expense .element_percentage,
 .expense .element_delete--btn {
+    /* Expense brand red */
     color: #FF5049;
 }
 
+/* Delete button styling for records */
 .element_delete--btn {
+    /* Icon size */
     font-size: 22px;
+    /* Transparent background */
     background: none;
+    /* No border */
     border: none;
+    /* Pointer cursor */
     cursor: pointer;
+    /* Center icon perfectly */
     display: inline-flex;
+    /* Align horizontally */
     justify-content: center;
+    /* Align vertically */
     align-items: center;
+    /* Fixed small width */
     width: 26px;
+    /* Fixed small height */
     height: 26px;
+    /* Reset padding */
     padding: 0;
+    /* Center line height */
     line-height: 1;
+    /* Start hidden; only shows on row hover */
     display: none;
+    /* Circular shape for color inversion */
     border-radius: 50%;
+    /* Smooth hover effect */
     transition: color 0.3s, background-color 0.3s;
 }
 
+/* Color inversion for income delete button */
 .income .element_delete--btn:hover {
+    /* Background becomes teal */
     background-color: #28B9B5;
+    /* Icon becomes white */
     color: #fff;
 }
 
+/* Color inversion for expense delete button */
 .expense .element_delete--btn:hover {
+    /* Background becomes red */
     background-color: #FF5049;
+    /* Icon becomes white */
     color: #fff;
 }
 
+/* Reset focus style */
 .element_delete--btn:focus { outline: none; }
+/* Clicking feedback animation */
 .element_delete--btn:active { transform: translateY(2px); }
 
+/* Show delete button when hovering over the row */
 .element:hover .element_delete--btn { display: block; }
+/* Slide value text left when hovering to make room for delete button */
 .element:hover .element_value { transform: translateX(-20px); }
+/* Slide percentage text left when hovering to make room for delete button */
 .element:hover .element_percentage { transform: translateX(-20px); }

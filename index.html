@@ -1,93 +1,113 @@
 <!doctype html>
+<!-- Declare document type and language -->
 <html lang="en">
     <head>
+        <!-- Standard metadata for encoding and browser compatibility -->
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <!-- Responsive viewport settings for mobile browsers -->
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <!-- Page title visible in browser tab -->
         <title>Budget Application</title>
+        <!-- Bootstrap 5 CSS CDN for grid and basic utility styles -->
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <!-- Link to custom CSS for advanced design and animations -->
         <link rel="stylesheet" href="css/styles.css">
     </head>
     <body>
+        <!-- Header section containing the global balance display -->
         <div class="header">
-            <!-- position-absolute top-50 start-50 translate-middle text-white → Bootstrap -->
+            <!-- Centered absolute box showing total budget available -->
             <div class="budget position-absolute top-50 start-50 translate-middle text-white">
-                <!-- text-center fw-light mb-2 → Bootstrap -->
+                <!-- Title label for the budget amount -->
                 <div class="budget_title text-center fw-light mb-2">
                     Available Budget
                 </div>
-                <!-- text-center fw-light mb-4 → Bootstrap -->
+                <!-- Main numeric output for the global balance -->
                 <div class="budget_value text-center fw-light mb-4" id="budget">+ 2.000,00</div>
-                <!-- text-uppercase mb-2 clearfix → Bootstrap -->
+                <!-- Row specifically displaying total positive income -->
                 <div class="budget_income text-uppercase mb-2 clearfix">
-                    <!-- float-start text-white → Bootstrap -->
+                    <!-- Text label for the income row -->
                     <div class="budget_income--text float-start text-white">Income</div>
-                    <!-- float-end clearfix → Bootstrap (replaces .right) -->
+                    <!-- Right-aligned container for value and percentage -->
                     <div class="float-end clearfix">
-                        <!-- float-start → Bootstrap -->
+                        <!-- Dynamic output for total income amount -->
                         <div class="budget_income--value float-start" id="income"></div>
-                        <!-- float-start ms-2 → Bootstrap -->
+                        <!-- Space reserved for global percentage display if needed -->
                         <div class="budget_income--percentage float-start ms-2">&nbsp;</div>
                     </div>
                 </div>
-                <!-- text-uppercase clearfix → Bootstrap -->
+                <!-- Row specifically displaying total negative expenses -->
                 <div class="budget_expense text-uppercase clearfix">
-                    <!-- float-start text-white → Bootstrap -->
+                    <!-- Text label for the expense row -->
                     <div class="budget_expense--text float-start text-white">Expense</div>
-                    <!-- float-end clearfix → Bootstrap (replaces .right) -->
+                    <!-- Right-aligned container for value and percentage -->
                     <div class="float-end clearfix">
-                        <!-- float-start → Bootstrap -->
+                        <!-- Dynamic output for total expense amount -->
                         <div class="budget_expense--value float-start" id="expense">-1.900,00</div>
-                        <!-- float-start ms-2 text-center rounded-1 → Bootstrap -->
+                        <!-- Dynamic indicator of global expense ratio vs income -->
                         <div class="budget_expense--percentage float-start ms-2 text-center rounded-1" id="percentage">25%</div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- border-bottom → Bootstrap -->
-        <form action="#" class="add border-bottom" id="form">
-            <!-- mx-auto text-center → Bootstrap -->
+        <!-- Input form for creating new budget entries (novalidate allows custom JS validation) -->
+        <form action="#" class="add border-bottom" id="form" novalidate>
+            <!-- Centered container for the form fields -->
             <div class="add_container mx-auto text-center">
-                <!-- me-2 fw-light → Bootstrap -->
+                <!-- Dropdown selector for entry type (Income/Expense) -->
                 <select name="" id="type" class="add_type me-2 fw-light" required aria-label="Operation Type">
                     <option value="income" selected>+</option>
                     <option value="expense">-</option>
                 </select>
-                <!-- me-2 → Bootstrap -->
-                <input type="text" class="add_description me-2" id="description" placeholder="Add description" required>
-                <!-- me-2 → Bootstrap -->
-                <input type="number" class="add_value me-2" id="value" placeholder="Value" required step="any">
+                <!-- Text input field for record description -->
+                <input type="text" class="add_description me-2" id="description" placeholder="Add description">
+                <!-- Number input field for record value, allows decimals -->
+                <input type="number" class="add_value me-2" id="value" placeholder="Value" step="any">
+                <!-- Submit button using an ion-icon for visual style -->
                 <button class="add_btn" type="submit" aria-label="Add Item" title="Add">
                     <ion-icon name="checkmark-circle-outline"></ion-icon>
                 </button>
+                <!-- Validation error message container (hidden by default via CSS) -->
+                <div id="error-msg" class="text-danger mt-2">
+                    Please provide both a description and a valid amount.
+                </div>
             </div>
         </form>
 
-        <!-- clearfix → Bootstrap -->
+        <!-- Main container for displaying categorized history lists -->
         <div class="container clearfix">
-            <!-- float-start → Bootstrap -->
+            <!-- Left column for income list -->
             <div class="income float-start">
-                <!-- text-uppercase fw-normal mb-3 → Bootstrap -->
+                <!-- Header for the income section -->
                 <h2 class="income_title text-uppercase fw-normal mb-3">Income</h2>
+                <!-- Container to be populated dynamically by loadIncome() -->
                 <div id="income-list">
                 </div>
             </div>
-            <!-- float-start → Bootstrap -->
+            <!-- Right column for expense list -->
             <div class="expense float-start">
-                <!-- text-uppercase fw-normal mb-3 → Bootstrap -->
+                <!-- Header for the expense section -->
                 <h2 class="expense_title text-uppercase fw-normal mb-3">Expense</h2>
+                <!-- Container to be populated dynamically by loadExpense() -->
                 <div id="expense-list">
                 </div>
             </div>
         </div>
         
+        <!-- --- SCRIPT SECTION --- -->
+        <!-- jQuery 4.0.0 CDN for modern DOM manipulation and event control -->
         <script src="https://code.jquery.com/jquery-4.0.0.js" integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
+        <!-- Domain models for budget data structures -->
         <script src="js/Data.js"></script>
         <script src="js/Income.js"></script>
         <script src="js/Expense.js"></script>
+        <!-- Main application controller and UI logic -->
         <script src="js/app.js"></script>
+        <!-- Bootstrap 5 JavaScript components CDN -->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+        <!-- Ionicons libraries for vector SVG icon support -->
         <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
         <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
     </body>
