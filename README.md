@@ -134,42 +134,33 @@ All DOM interaction is handled in **`app.js`** using jQuery selectors (`$('#id')
 
 ## Key Functions Reference
 
-| Function                       | File   | Description                                              |
-| ------------------------------ | ------ | -------------------------------------------------------- |
-| `loadApp()`                  | app.js | Initializes header, lists, and resets the form           |
-| `totalIncome()`              | app.js | Sums all income values                                   |
-| `totalExpense()`             | app.js | Sums all expense values                                  |
-| `loadHeader()`               | app.js | Updates budget, income, expense, and percentage displays |
-| `currencyFormat(value)`      | app.js | Formats a number as USD currency string                  |
-| `percentageFormat(value)`    | app.js | Formats a decimal as a percentage string                 |
-| `loadIncome()`               | app.js | Renders the income list from the array (with active filters)             |
-| `loadExpense()`              | app.js | Renders the expense list from the array (with active filters)            |
-| `createIncomeHTML(income)`   | app.js | Generates HTML template for a single income item (view mode)             |
-| `createIncomeEditHTML(inc)`  | app.js | Generates HTML inline edit form for a specific income                    |
-| `editIncome(id)`             | app.js | Replaces an income row with its editable form                            |
-| `saveIncome(id)`             | app.js | Saves edits on an income instance, recalculates budget, and saves locally|
-| `deleteIncome(id)`           | app.js | Removes an income by ID, refreshes UI, and saves to storage              |
-| `createExpenseHTML(expense)` | app.js | Generates HTML template for a single expense item (view mode)            |
-| `createExpenseEditHTML(exp)` | app.js | Generates HTML inline edit form for a specific expense                   |
-| `editExpense(id)`            | app.js | Replaces an expense row with its editable form                           |
-| `saveExpense(id)`            | app.js | Saves edits on an expense instance, recalculates budget, and saves locally|
-| `deleteExpense(id)`          | app.js | Removes an expense by ID, refreshes UI, and saves to storage             |
-| `addData()`                  | app.js | Validates form, creates record, clears inputs, and saves to storage      |
+| Function                       | File   | Description                                                                |
+| ------------------------------ | ------ | -------------------------------------------------------------------------- |
+| `loadApp()`                  | app.js | Initializes header, lists, and resets the form                             |
+| `totalIncome()`              | app.js | Sums all income values                                                     |
+| `totalExpense()`             | app.js | Sums all expense values                                                    |
+| `loadHeader()`               | app.js | Updates budget, income, expense, and percentage displays                   |
+| `currencyFormat(value)`      | app.js | Formats a number as USD currency string                                    |
+| `percentageFormat(value)`    | app.js | Formats a decimal as a percentage string                                   |
+| `loadIncome()`               | app.js | Renders the income list from the array (with active filters)               |
+| `loadExpense()`              | app.js | Renders the expense list from the array (with active filters)              |
+| `createIncomeHTML(income)`   | app.js | Generates HTML template for a single income item (view mode)               |
+| `createIncomeEditHTML(inc)`  | app.js | Generates HTML inline edit form for a specific income                      |
+| `editIncome(id)`             | app.js | Replaces an income row with its editable form                              |
+| `saveIncome(id)`             | app.js | Saves edits on an income instance, recalculates budget, and saves locally  |
+| `deleteIncome(id)`           | app.js | Removes an income by ID, refreshes UI, and saves to storage                |
+| `createExpenseHTML(expense)` | app.js | Generates HTML template for a single expense item (view mode)              |
+| `createExpenseEditHTML(exp)` | app.js | Generates HTML inline edit form for a specific expense                     |
+| `editExpense(id)`            | app.js | Replaces an expense row with its editable form                             |
+| `saveExpense(id)`            | app.js | Saves edits on an expense instance, recalculates budget, and saves locally |
+| `deleteExpense(id)`          | app.js | Removes an expense by ID, refreshes UI, and saves to storage               |
+| `addData()`                  | app.js | Validates form, creates record, clears inputs, and saves to storage        |
 | `setupData()`                | app.js | Re-hydrates JSON data from `localStorage` into appropriate Class objects |
-| `updateDataStorage()`        | app.js | Persists the current state of incomes and expenses to browser storage    |
+| `updateDataStorage()`        | app.js | Persists the current state of incomes and expenses to browser storage      |
 | `updateCategoryOptions()`    | app.js | Populates the correct category select options based on transaction type    |
 
 ---
 
-## Future Improvements
-
-- [x] Responsive layout refinements & footer implementation
-- [x] Inline editing of descriptions & values
-- [x] Date Tracking
-- [x] Category Filters
-- [x] `localStorage` persistence
-
----
 
 ## License
 
