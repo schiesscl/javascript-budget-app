@@ -3,12 +3,20 @@ class Expense extends Data {
     // Static counter to track and generate unique IDs for each expense
     static expenseCounter = 0;
 
-    // Constructor to initialize an expense with description and value
-    constructor(description, value){
-        // Calls the parent class (Data) constructor
-        super(description, value);
-        // Increments the static counter and assigns a unique ID
-        this._id = ++Expense.expenseCounter;
+    // Constructor to initialize an expense with description, value, optional category, id, and date
+    constructor(description, value, category = 'Other', id = null, date = new Date()){
+        // Calls the parent class (Data) constructor with category and date
+        super(description, value, category, date);
+        // If an ID is provided (e.g. from localStorage), load it and update counter
+        if (id !== null) {
+            this._id = id;
+            if (id > Expense.expenseCounter) {
+                Expense.expenseCounter = id;
+            }
+        } else {
+            // Otherwise generate a new unique ID
+            this._id = ++Expense.expenseCounter;
+        }
     }
     // Getter method to retrieve the unique ID
     get id(){

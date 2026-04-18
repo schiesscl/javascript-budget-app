@@ -18,8 +18,11 @@ body {
     font-size: 16px;
     /* Allow absolute positioning of children relative to body */
     position: relative;
-    /* Set height to 100% of the viewport */
-    height: 100vh;
+    /* Minimum height fills the viewport */
+    min-height: 100vh;
+    /* Use flexbox column to push footer to the bottom */
+    display: flex;
+    flex-direction: column;
     /* Normal font weight */
     font-weight: 400;
 }
@@ -97,8 +100,9 @@ body {
 
 /* Container for main budget data */
 .budget {
-    /* Standardized width */
-    width: 350px;
+    /* Responsive width: fluid on small, capped on larger screens */
+    width: 90%;
+    max-width: 350px;
     /* Entrance animation for header text */
     animation: fadeInUpCentered 0.6s ease-out both;
 }
@@ -195,6 +199,28 @@ body {
     text-align-last: center;
 }
 
+/* Category dropdown in the form, similar look to type but wider */
+.add_category {
+    /* Enough room for category names */
+    width: 130px;
+    /* Match input height */
+    height: 44px;
+    /* Light border color */
+    border: 1px solid #e7e7e7;
+    /* Soft rounded corners */
+    border-radius: 5px;
+    /* Readable font size */
+    font-size: 14px;
+    /* Inherited text color */
+    color: inherit;
+    /* Solid white background */
+    background-color: #fff;
+    /* Smooth focus transition */
+    transition: border 0.3s;
+    /* Inner spacing */
+    padding: 0 8px;
+}
+
 /* Shared styling for inputs */
 .add_description,
 .add_value {
@@ -217,8 +243,9 @@ body {
 }
 
 /* Specific widths for balanced form layout */
-.add_description { width: 400px; }
-.add_value { width: 100px; }
+/* Full width on mobile, constrained on desktop */
+.add_description { width: 100%; max-width: 400px; }
+.add_value { width: 100%; max-width: 120px; }
 
 /* Main circular add button styling */
 .add_btn {
@@ -268,7 +295,8 @@ body {
 /* Focus indicator color for all form controls */
 .add_type:focus,
 .add_description:focus,
-.add_value:focus {
+.add_value:focus,
+.add_category:focus {
     /* Remove default browser glow */
     outline: none;
     /* Match focus border with theme */
@@ -288,26 +316,18 @@ body {
 
 /* ---- LISTS CONTAINER ---- */
 .container {
-    /* Centered content width */
-    width: 860px;
     /* Vertical spacing from form */
     margin-top: 60px;
     /* Vertical spacing from bottom */
     margin-bottom: 60px;
-    /* Final staggered entrance animation (0.4s delay) */
+    /* Bootstrap's container handles centering and max-width responsively */
     animation: fadeInUp 0.6s ease-out 0.4s both;
+    /* Let the lists section grow to fill remaining space */
+    flex: 1;
 }
 
 /* Individual list column sizing */
-.income {
-    /* Left column width */
-    width: 370px;
-    /* Space between columns */
-    margin-right: 70px;
-}
-
-/* Individual list column sizing */
-.expense { width: 370px; }
+/* Width, spacing and stacking fully handled by Bootstrap grid (col-12 col-md-6 g-4) */
 
 /* Heading sizes for column titles */
 h2 { font-size: 18px; }
@@ -330,6 +350,45 @@ h2 { font-size: 18px; }
 
 /* Transition for the slide-out effect on hover */
 .element_value { transition: transform 0.3s; }
+
+/* Small date label next to the description */
+.element_date {
+    /* Smaller, subdued text */
+    font-size: 11px;
+    /* Lighter gray to not compete with the description */
+    color: #999;
+    /* Small left margin to separate from the name */
+    margin-left: 6px;
+    /* Italic to visually distinguish from description */
+    font-style: italic;
+}
+
+/* Category badge shown next to the description */
+.element_category {
+    /* Small pill-style badge */
+    font-size: 10px;
+    /* White text on colored background */
+    color: #fff;
+    /* Default muted teal background */
+    background-color: #28B9B5;
+    /* Pill shape */
+    border-radius: 10px;
+    /* Tight padding */
+    padding: 2px 8px;
+    /* Small left spacing */
+    margin-left: 6px;
+    /* Uppercase for emphasis */
+    text-transform: uppercase;
+    /* Bold text */
+    font-weight: 600;
+    /* Keep inline with text */
+    vertical-align: middle;
+}
+
+/* Red badge for expense categories */
+.expense .element_category {
+    background-color: #FF5049;
+}
 
 /* Percentage box inside expense rows */
 .element_percentage {
@@ -360,6 +419,16 @@ h2 { font-size: 18px; }
     color: #FF5049;
 }
 
+/* Actions container: holds edit + delete buttons, hidden until row hover */
+.element_actions {
+    /* Hidden by default */
+    display: none;
+    /* Align both buttons side by side */
+    align-items: center;
+    /* Small gap between buttons */
+    gap: 2px;
+}
+
 /* Delete button styling for records */
 .element_delete--btn {
     /* Icon size */
@@ -384,12 +453,41 @@ h2 { font-size: 18px; }
     padding: 0;
     /* Center line height */
     line-height: 1;
-    /* Start hidden; only shows on row hover */
-    display: none;
     /* Circular shape for color inversion */
     border-radius: 50%;
     /* Smooth hover effect */
     transition: color 0.3s, background-color 0.3s;
+}
+
+/* Edit button: same size/shape as delete */
+.element_edit--btn {
+    font-size: 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    line-height: 1;
+    border-radius: 50%;
+    transition: color 0.3s, background-color 0.3s;
+}
+
+/* Edit button colors per list type */
+.income .element_edit--btn { color: #28B9B5; }
+.expense .element_edit--btn { color: #FF5049; }
+
+/* Edit button hover inversion */
+.income .element_edit--btn:hover {
+    background-color: #28B9B5;
+    color: #fff;
+}
+.expense .element_edit--btn:hover {
+    background-color: #FF5049;
+    color: #fff;
 }
 
 /* Color inversion for income delete button */
@@ -409,13 +507,215 @@ h2 { font-size: 18px; }
 }
 
 /* Reset focus style */
-.element_delete--btn:focus { outline: none; }
+.element_delete--btn:focus,
+.element_edit--btn:focus { outline: none; }
 /* Clicking feedback animation */
-.element_delete--btn:active { transform: translateY(2px); }
+.element_delete--btn:active,
+.element_edit--btn:active { transform: translateY(2px); }
 
-/* Show delete button when hovering over the row */
-.element:hover .element_delete--btn { display: block; }
-/* Slide value text left when hovering to make room for delete button */
-.element:hover .element_value { transform: translateX(-20px); }
-/* Slide percentage text left when hovering to make room for delete button */
-.element:hover .element_percentage { transform: translateX(-20px); }
+/* ---- INLINE EDIT MODE ---- */
+/* Wrapper for the two edit inputs */
+.element-edit-form {
+    /* Align inputs side by side */
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    /* Prevent overflowing on small screens */
+    flex-wrap: wrap;
+}
+
+/* Shared style for inline edit inputs */
+.element_edit--desc,
+.element_edit--val {
+    border: 1px solid #e7e7e7;
+    border-radius: 4px;
+    padding: 5px 8px;
+    font-size: 14px;
+    font-family: inherit;
+    color: inherit;
+    transition: border 0.3s;
+}
+
+/* Focus highlight matches brand teal */
+.element_edit--desc:focus,
+.element_edit--val:focus {
+    outline: none;
+    border-color: #28B9B5;
+}
+
+/* Description input is wider, value input is narrower */
+.element_edit--desc { width: 160px; }
+.element_edit--val  { width: 80px; }
+
+/* Save button — teal check mark */
+.element_save--btn {
+    font-size: 22px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border-radius: 50%;
+    color: #28B9B5;
+    transition: color 0.3s, background-color 0.3s;
+}
+.element_save--btn:hover { background-color: #28B9B5; color: #fff; }
+.element_save--btn:focus { outline: none; }
+
+/* Cancel button — red close icon */
+.element_cancel--btn {
+    font-size: 22px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border-radius: 50%;
+    color: #FF5049;
+    transition: color 0.3s, background-color 0.3s;
+}
+.element_cancel--btn:hover { background-color: #FF5049; color: #fff; }
+.element_cancel--btn:focus { outline: none; }
+
+/* Show actions container (edit + delete) when hovering over the row */
+.element:hover .element_actions { display: flex; }
+/* Slide value text left when hovering to make room for two action buttons */
+.element:hover .element_value { transform: translateX(-56px); }
+/* Slide percentage text left when hovering to make room for two action buttons */
+.element:hover .element_percentage { transform: translateX(-56px); }
+
+/* ---- CATEGORY FILTER ---- */
+/* Container for the filter dropdown at the top of each list */
+.filter-container {
+    /* Right-align the dropdown */
+    text-align: right;
+}
+
+/* Filter dropdown styling */
+.filter-select {
+    /* Compact size */
+    font-size: 12px;
+    /* Inner spacing */
+    padding: 4px 10px;
+    /* Light border */
+    border: 1px solid #e7e7e7;
+    /* Rounded corners */
+    border-radius: 4px;
+    /* Theme text color */
+    color: #555;
+    /* White background */
+    background-color: #fff;
+    /* Smooth focus transition */
+    transition: border 0.3s;
+    /* Remove default focus glow */
+    outline: none;
+}
+
+/* Highlight filter dropdown on focus */
+.filter-select:focus {
+    border-color: #28B9B5;
+}
+
+
+/* ---- FOOTER ---- */
+.app-footer {
+    /* Dark gradient footer background */
+    background: linear-gradient(to right, #7b4397, #dc2430);
+    /* White text for contrast */
+    color: #fff;
+    /* Border top separator */
+    border-top: 1px solid rgba(255,255,255,0.1);
+    /* Stays at bottom via body flexbox */
+    margin-top: auto;
+}
+
+/* Footer brand text styling */
+.footer-brand {
+    /* Slightly larger, bold */
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Footer body text styling */
+.footer-text {
+    /* Small, semi-transparent */
+    font-size: 13px;
+    opacity: 0.85;
+}
+
+
+/* ---- RESPONSIVE MEDIA QUERIES ---- */
+
+/* Tablet and smaller (< 768px) */
+@media (max-width: 768px) {
+    /* Switch header from relative-with-absolute-child to flex centering */
+    .header {
+        height: auto;
+        padding-top: 40px;
+        padding-bottom: 40px;
+        /* Use flexbox to center content naturally */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Override Bootstrap absolute positioning classes on mobile */
+    .budget {
+        /* Back to normal document flow */
+        position: static !important;
+        /* Reset the translate centering trick */
+        transform: none !important;
+        /* Use standard fade-in instead of the centered variant */
+        animation: fadeInUp 0.6s ease-out both;
+        /* Full width with breathing room */
+        width: 90%;
+        max-width: 340px;
+    }
+
+    /* Scale down the large budget number */
+    .budget_value {
+        font-size: 32px;
+    }
+
+    /* Prevent form inputs from overflowing on phones */
+    .add_description,
+    .add_value {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+/* Mobile (< 576px) */
+@media (max-width: 576px) {
+    /* Further reduce budget font size */
+    .budget_value {
+        font-size: 24px;
+        letter-spacing: 1px;
+    }
+
+    /* Shrink budget title label */
+    .budget_title { font-size: 15px; }
+
+    /* Slightly smaller income/expense labels */
+    .budget_income--text,
+    .budget_expense--text {
+        font-size: 11px;
+    }
+
+    /* Tighten list element padding */
+    .element { padding: 10px 8px; }
+
+    /* Smaller footer text on very small devices */
+    .footer-brand,
+    .footer-text {
+        font-size: 12px;
+    }
+}

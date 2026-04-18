@@ -54,48 +54,68 @@
 
         <!-- Input form for creating new budget entries (novalidate allows custom JS validation) -->
         <form action="#" class="add border-bottom" id="form" novalidate>
-            <!-- Centered container for the form fields -->
-            <div class="add_container mx-auto text-center">
-                <!-- Dropdown selector for entry type (Income/Expense) -->
-                <select name="" id="type" class="add_type me-2 fw-light" required aria-label="Operation Type">
-                    <option value="income" selected>+</option>
-                    <option value="expense">-</option>
-                </select>
-                <!-- Text input field for record description -->
-                <input type="text" class="add_description me-2" id="description" placeholder="Add description">
-                <!-- Number input field for record value, allows decimals -->
-                <input type="number" class="add_value me-2" id="value" placeholder="Value" step="any">
-                <!-- Submit button using an ion-icon for visual style -->
-                <button class="add_btn" type="submit" aria-label="Add Item" title="Add">
-                    <ion-icon name="checkmark-circle-outline"></ion-icon>
-                </button>
+            <!-- Centered container for the form fields, uses Bootstrap flex on all screens -->
+            <div class="add_container mx-auto">
+                <!-- Inner flex wrapper: stacks vertically on mobile, horizontal on md+ -->
+                <div class="d-flex flex-column flex-md-row align-items-center justify-content-center gap-2">
+                    <!-- Dropdown selector for entry type (Income/Expense) -->
+                    <select name="" id="type" class="add_type fw-light" required aria-label="Operation Type" onchange="updateCategoryOptions()">
+                        <option value="income" selected>+</option>
+                        <option value="expense">-</option>
+                    </select>
+                    <!-- Dropdown selector for record category -->
+                    <select id="category" class="add_category fw-light" aria-label="Category">
+                        <option value="Salary">Salary</option>
+                        <option value="Freelance">Freelance</option>
+                        <option value="Investment">Investment</option>
+                        <option value="Gift">Gift</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <!-- Text input field for record description -->
+                    <input type="text" class="add_description" id="description" placeholder="Add description">
+                    <!-- Number input field for record value, allows decimals -->
+                    <input type="number" class="add_value" id="value" placeholder="Value" step="any">
+                    <!-- Submit button using an ion-icon for visual style -->
+                    <button class="add_btn" type="submit" aria-label="Add Item" title="Add">
+                        <ion-icon name="checkmark-circle-outline"></ion-icon>
+                    </button>
+                </div>
                 <!-- Validation error message container (hidden by default via CSS) -->
-                <div id="error-msg" class="text-danger mt-2">
+                <div id="error-msg" class="text-danger mt-2 text-center">
                     Please provide both a description and a valid amount.
                 </div>
             </div>
         </form>
 
-        <!-- Main container for displaying categorized history lists -->
-        <div class="container clearfix">
-            <!-- Left column for income list -->
-            <div class="income float-start">
-                <!-- Header for the income section -->
-                <h2 class="income_title text-uppercase fw-normal mb-3">Income</h2>
-                <!-- Container to be populated dynamically by loadIncome() -->
-                <div id="income-list">
+        <!-- Main container using Bootstrap's responsive grid -->
+        <div class="container my-5" id="lists-container">
+            <!-- Bootstrap row: stacks columns on small, side-by-side on md+ -->
+            <div class="row g-4">
+                <!-- Income column: full width on mobile, half on md+ -->
+                <div class="col-12 col-md-6 income">
+                    <!-- Header for the income section -->
+                    <h2 class="income_title text-uppercase fw-normal mb-3">Income</h2>
+                    <!-- Container to be populated dynamically by loadIncome() -->
+                    <div id="income-list"></div>
                 </div>
-            </div>
-            <!-- Right column for expense list -->
-            <div class="expense float-start">
-                <!-- Header for the expense section -->
-                <h2 class="expense_title text-uppercase fw-normal mb-3">Expense</h2>
-                <!-- Container to be populated dynamically by loadExpense() -->
-                <div id="expense-list">
+                <!-- Expense column: full width on mobile, half on md+ -->
+                <div class="col-12 col-md-6 expense">
+                    <!-- Header for the expense section -->
+                    <h2 class="expense_title text-uppercase fw-normal mb-3">Expense</h2>
+                    <!-- Container to be populated dynamically by loadExpense() -->
+                    <div id="expense-list"></div>
                 </div>
             </div>
         </div>
-        
+
+        <!-- Footer section with centered branding -->
+        <footer class="app-footer py-3">
+            <div class="container text-center">
+                <!-- Single centered section: brand icon, name and tagline -->
+                <p class="footer-brand mb-1">&copy; Hans Schiess 2026</p>
+            </div>
+        </footer>
+
         <!-- --- SCRIPT SECTION --- -->
         <!-- jQuery 4.0.0 CDN for modern DOM manipulation and event control -->
         <script src="https://code.jquery.com/jquery-4.0.0.js" integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
